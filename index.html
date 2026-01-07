@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PDFMaster - Merge, Split & Compress PDFs Free</title>
+    <meta name="description" content="Free online PDF tools. Merge multiple PDFs, split PDF pages, and compress PDF files securely in your browser.">
+    
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    </head>
+<body>
+
+    <nav class="navbar">
+        <div class="logo">
+            <i class="fas fa-file-pdf"></i> PDF<span>Master</span>
+        </div>
+        <div class="menu-toggle" id="mobile-menu">
+            <span class="bar"></span>
+            <span class="bar"></span>
+            <span class="bar"></span>
+        </div>
+        <ul class="nav-links">
+            <li><a href="#" class="nav-item active" data-target="merge-section">Merge PDF</a></li>
+            <li><a href="#" class="nav-item" data-target="split-section">Split PDF</a></li>
+            <li><a href="#" class="nav-item" data-target="compress-section">Compress PDF</a></li>
+        </ul>
+    </nav>
+
+    <div class="ad-container top-banner">
+        <div class="ad-placeholder">AdSense Banner (Responsive / 728x90)</div>
+    </div>
+
+    <main class="container">
+        
+        <section id="merge-section" class="tool-section active-tool">
+            <div class="tool-header">
+                <h1>Merge PDF Files</h1>
+                <p>Combine multiple PDFs into one unified document.</p>
+            </div>
+            <div class="upload-area" id="drop-zone-merge">
+                <i class="fas fa-object-group fa-3x"></i>
+                <h3>Drop PDFs here to Merge</h3>
+                <button class="btn-select" onclick="document.getElementById('file-input-merge').click()">Select PDF Files</button>
+                <input type="file" id="file-input-merge" multiple accept=".pdf" hidden>
+            </div>
+            <div class="file-list" id="file-list-merge"></div>
+            <button id="merge-btn" class="btn-action" disabled>Merge PDFs</button>
+            <p class="status-msg" id="status-merge"></p>
+        </section>
+
+        <section id="split-section" class="tool-section">
+            <div class="tool-header">
+                <h1>Split PDF File</h1>
+                <p>Extract every page into a separate PDF file instantly.</p>
+            </div>
+            <div class="upload-area" id="drop-zone-split">
+                <i class="fas fa-cut fa-3x"></i>
+                <h3>Drop one PDF to Split</h3>
+                <button class="btn-select" onclick="document.getElementById('file-input-split').click()">Select PDF File</button>
+                <input type="file" id="file-input-split" accept=".pdf" hidden>
+            </div>
+            <div class="file-list" id="file-list-split"></div>
+            <button id="split-btn" class="btn-action" disabled>Split PDF</button>
+            <p class="status-msg" id="status-split"></p>
+        </section>
+
+        <section id="compress-section" class="tool-section">
+    <div class="tool-header">
+        <h1>Compress PDF</h1>
+        <p>Reduce file size by adjusting the quality level.</p>
+    </div>
+
+    <div class="upload-area" id="drop-zone-compress">
+        <i class="fas fa-compress-arrows-alt fa-3x"></i>
+        <h3>Drop PDF to Compress</h3>
+        <button class="btn-select" onclick="document.getElementById('file-input-compress').click()">Select PDF File</button>
+        <input type="file" id="file-input-compress" accept=".pdf" hidden>
+    </div>
+
+    <div class="file-list" id="file-list-compress"></div>
+
+    <div class="compression-controls" id="compress-controls" style="display:none; margin-top: 20px;">
+        <label for="quality-slider">Compression Level: <span id="quality-value">50%</span></label>
+        <input type="range" id="quality-slider" min="0.1" max="1.0" step="0.1" value="0.5">
+        <p class="small-text">Lower % = Smaller File Size (but lower quality)</p>
+    </div>
+
+    <button id="compress-btn" class="btn-action" disabled>Compress PDF</button>
+    <p class="status-msg" id="status-compress"></p>
+</section>
+
+    </main>
+
+    <section class="content-section">
+        <div class="content-wrapper">
+            <h2>Why Use PDFMaster?</h2>
+            <p>PDFMaster is your all-in-one solution for managing PDF documents. Whether you need to combine reports, separate pages, or shrink file sizes for email, we do it all directly in your browser.</p>
+            
+            <div class="features-grid">
+                <div class="feature-box">
+                    <i class="fas fa-shield-alt"></i>
+                    <h3>100% Secure</h3>
+                    <p>Your files never leave your device. All processing happens locally in your browser via JavaScript.</p>
+                </div>
+                <div class="feature-box">
+                    <i class="fas fa-bolt"></i>
+                    <h3>Lightning Fast</h3>
+                    <p>No uploading or downloading wait times. Large files are processed instantly.</p>
+                </div>
+                <div class="feature-box">
+                    <i class="fas fa-coins"></i>
+                    <h3>Completely Free</h3>
+                    <p>No hidden costs, no watermarks, and no sign-up required.</p>
+                </div>
+            </div>
+
+            <hr>
+
+            <h3>How to use these tools</h3>
+            <p><strong>Merging:</strong> Select two or more files. Drag and drop to reorder (coming soon), then click Merge to download a single document.</p>
+            <p><strong>Splitting:</strong> Upload one file. The tool will separate every page into a distinct PDF and download them as a ZIP file.</p>
+            <p><strong>Compressing:</strong> Upload a heavy PDF. We will remove redundant metadata and optimize the structure to reduce the size.</p>
+        </div>
+        
+        <div class="ad-sidebar">
+             <div class="ad-placeholder">AdSense Square (300x250)</div>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 PDFMaster. | <a href="#">Privacy Policy</a> | <a href="#">Terms of Service</a></p>
+    </footer>
+
+    <script src="https://unpkg.com/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/FileSaver.js/2.0.5/FileSaver.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
